@@ -353,8 +353,8 @@ public class StatsService {
         return personalBest != null ? personalBest : 0.0;
     }
 
-    public double getSeasonBestWeight(int exerciseId){
-        Double personalBest = exerciseSetRepository.findMaxWeightByExerciseIdAndYear(exerciseId, LocalDate.now().getYear());
+    public double getSeasonBestWeight(int exerciseId, int minRep){
+        Double personalBest = exerciseSetRepository.findMaxWeightByExerciseIdAndYear(exerciseId, minRep, LocalDate.now().getYear());
         return personalBest != null ? personalBest : 0.0;
     }
 

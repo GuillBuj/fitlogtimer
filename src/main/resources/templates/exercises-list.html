@@ -66,13 +66,16 @@
                 <td th:text="${exercise.name}"
                     th:attr="title=${#strings.isEmpty(exercise.details) ? null : exercise.details}"
                     class="bold-text"></td>
-                <td th:if="${exercise.personalBest != null and exercise.type != ELASTIC_TYPE and exercise.type != MOVEMENT_TYPE}"
+                <td th:if="${exercise.personalBest != null and exercise.personalBest > 0 and exercise.type != ELASTIC_TYPE and exercise.type != MOVEMENT_TYPE}"
                     th:utext="|${exercise.basePB != null and exercise.basePB > 1 ? '&lt;small&gt;' + exercise.basePB + '*&lt;/small&gt;' : ''}${exercise.personalBest % 1 == 0 ? exercise.personalBest.intValue() : #numbers.formatDecimal(exercise.personalBest, 1, 1)} ${exercise.type == FREE_WEIGHT_TYPE ? 'kg' : (exercise.type == ISOMETRIC_TYPE ? '&#34;' : '')}|"
                     class="personalBest important-column"></td>
-                <td th:unless="${exercise.type != MOVEMENT_TYPE and exercise.type != ELASTIC_TYPE}" class="personalBest important-column">-</td>
-                <td th:if="${exercise.seasonBest != null and exercise.seasonBest>0 and exercise.type != ELASTIC_TYPE and exercise.type != MOVEMENT_TYPE }"
-                    th:text="|${exercise.seasonBest % 1 == 0 ? exercise.seasonBest.intValue() : #numbers.formatDecimal(exercise.seasonBest, 1, 1)} ${exercise.type == FREE_WEIGHT_TYPE ? 'kg' : (exercise.type == ISOMETRIC_TYPE ? '&#34;' : '')}|" class="personalBest"></td>
-                <td th:unless="${(exercise.type != MOVEMENT_TYPE and exercise.type != ELASTIC_TYPE) and exercise.seasonBest>0}">-</td>
+                <td th:unless="${exercise.personalBest != null and exercise.personalBest > 0 and exercise.type != ELASTIC_TYPE and exercise.type != MOVEMENT_TYPE}"
+                    class="personalBest important-column">-</td>
+                <td th:if="${exercise.seasonBest != null and exercise.seasonBest > 0 and exercise.type != ELASTIC_TYPE and exercise.type != MOVEMENT_TYPE}"
+                    th:utext="|${exercise.basePB != null and exercise.basePB > 1 ? '&lt;small&gt;' + exercise.basePB + '*&lt;/small&gt;' : ''}${exercise.seasonBest % 1 == 0 ? exercise.seasonBest.intValue() : #numbers.formatDecimal(exercise.seasonBest, 1, 1)} ${exercise.type == FREE_WEIGHT_TYPE ? 'kg' : (exercise.type == ISOMETRIC_TYPE ? '&#34;' : '')}|"
+                    class="personalBest"></td>
+                <td th:unless="${exercise.seasonBest != null and exercise.seasonBest > 0 and exercise.type != ELASTIC_TYPE and exercise.type != MOVEMENT_TYPE}"
+                    class="personalBest">-</td>
                 <td th:if="${exercise.type == FREE_WEIGHT_TYPE}"
                     th:text="|${exercise.oneRepMaxEst % 1 == 0? exercise.oneRepMaxEst.intValue() : #numbers.formatDecimal(exercise.oneRepMaxEst, 1, 1)} kg|"
                     class="important-column"></td>

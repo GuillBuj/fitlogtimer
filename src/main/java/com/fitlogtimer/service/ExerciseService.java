@@ -73,7 +73,7 @@ public class ExerciseService {
         
         switch (exercise.getType()) {
             case ExerciseSetType.FREE_WEIGHT:
-                personalBest = statsService.getPersonalBest(id);
+                personalBest = statsService.getPersonalBest(id, exercise.getBasePB());
                 oneRepMaxEst = statsService.getBest1RMest(id);
                 seasonBest = statsService.getSeasonBestWeight(id);
                 seasonOneRepMax = statsService.getSeasonBest1RMest(id);

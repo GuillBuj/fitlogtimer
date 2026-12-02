@@ -90,6 +90,11 @@ public interface ExerciseSetRepository extends JpaRepository<ExerciseSet, Intege
 
     @Query("SELECT MAX(fws.weight) " +
             "FROM FreeWeightSet fws " +
+            "WHERE fws.exercise.id = :exerciseId AND fws.repNumber >=:minRep" )
+    Double findMaxWeightByExerciseId(@Param("exerciseId") int exerciseId, @Param("minRep") int minRep);
+
+    @Query("SELECT MAX(fws.weight) " +
+            "FROM FreeWeightSet fws " +
             "WHERE fws.exercise.id = :exerciseId " +
             "AND fws.repNumber >= 1 " +
             "AND FUNCTION('YEAR', fws.workout.date) = :year")

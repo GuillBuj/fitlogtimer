@@ -10,6 +10,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import javax.annotation.Nullable;
+
 @Entity
 @Data
 @AllArgsConstructor
@@ -40,4 +42,6 @@ public class Exercise {
     private String color;
 
     private String details;
+
+    private Integer basePB;
 }

@@ -2,6 +2,7 @@ package com.fitlogtimer.controller;
 
 import com.fitlogtimer.constants.SuggestedColors;
 import com.fitlogtimer.dto.listitem.ExerciseListItemDTO;
+import com.fitlogtimer.model.Exercise;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -81,6 +82,7 @@ public class ExerciseController {
                                  @RequestParam(required = false) Double sorm,
                                  Model model) {
         ExerciseListItemDTO exercise = exerciseService.getExerciseListItemDTO(exerciseService.findById(id), pb, orm, sb, sorm);
+        log.info("{}", exercise);
         model.addAttribute("exercise", exercise);
         model.addAttribute("FREE_WEIGHT_TYPE", ExerciseSetType.FREE_WEIGHT);
         model.addAttribute("MOVEMENT_TYPE", ExerciseSetType.MOVEMENT);

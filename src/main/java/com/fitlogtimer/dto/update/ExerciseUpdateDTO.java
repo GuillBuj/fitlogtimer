@@ -10,6 +10,7 @@ public record ExerciseUpdateDTO(
         Muscle muscle,
         Family family,
         String type,
-        String details) {
+        String details,
+        int basePB) {
 
 }

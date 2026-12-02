@@ -24,7 +24,7 @@ function setUpFamilyFilter(){
             const rowType = row.getAttribute('data-type');
 
             const rowShort = row.cells[0].textContent.trim().toLowerCase();
-            const rowName = row.cells[2].textContent.trim().toLowerCase();
+            const rowName = row.cells[1].textContent.trim().toLowerCase();
 
             const familyMatch = selectedFamily === 'all' || rowFamily === selectedFamily;
             const muscleMatch = selectedMuscle === 'all' || rowMuscle === selectedMuscle;

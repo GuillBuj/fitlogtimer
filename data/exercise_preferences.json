@@ -637,6 +637,10 @@
       "exerciseId" : 392,
       "order" : 70,
       "visible" : true
+    }, {
+      "exerciseId" : 393,
+      "order" : 71,
+      "visible" : true
     } ]
   },
   "main" : {

@@ -390,7 +390,7 @@
       "order" : 8,
       "visible" : true
     }, {
-      "exerciseId" : 259,
+      "exerciseId" : 332,
       "order" : 9,
       "visible" : true
     }, {
@@ -474,172 +474,192 @@
       "order" : 29,
       "visible" : true
     }, {
-      "exerciseId" : 287,
+      "exerciseId" : 395,
       "order" : 30,
       "visible" : true
     }, {
-      "exerciseId" : 288,
+      "exerciseId" : 287,
       "order" : 31,
       "visible" : true
     }, {
-      "exerciseId" : 289,
+      "exerciseId" : 288,
       "order" : 32,
       "visible" : true
     }, {
-      "exerciseId" : 297,
+      "exerciseId" : 289,
       "order" : 33,
       "visible" : true
     }, {
-      "exerciseId" : 285,
+      "exerciseId" : 297,
       "order" : 34,
       "visible" : true
     }, {
-      "exerciseId" : 267,
+      "exerciseId" : 285,
       "order" : 35,
       "visible" : true
     }, {
-      "exerciseId" : 286,
+      "exerciseId" : 267,
       "order" : 36,
       "visible" : true
     }, {
-      "exerciseId" : 295,
+      "exerciseId" : 286,
       "order" : 37,
       "visible" : true
     }, {
-      "exerciseId" : 291,
+      "exerciseId" : 295,
       "order" : 38,
       "visible" : true
     }, {
-      "exerciseId" : 163,
+      "exerciseId" : 259,
       "order" : 39,
       "visible" : true
     }, {
-      "exerciseId" : 268,
+      "exerciseId" : 291,
       "order" : 40,
       "visible" : true
     }, {
-      "exerciseId" : 269,
+      "exerciseId" : 163,
       "order" : 41,
       "visible" : true
     }, {
-      "exerciseId" : 292,
+      "exerciseId" : 268,
       "order" : 42,
       "visible" : true
     }, {
-      "exerciseId" : 194,
+      "exerciseId" : 269,
       "order" : 43,
       "visible" : true
     }, {
-      "exerciseId" : 193,
+      "exerciseId" : 292,
       "order" : 44,
       "visible" : true
     }, {
-      "exerciseId" : 225,
+      "exerciseId" : 194,
       "order" : 45,
       "visible" : true
     }, {
-      "exerciseId" : 330,
+      "exerciseId" : 193,
       "order" : 46,
       "visible" : true
     }, {
-      "exerciseId" : 331,
+      "exerciseId" : 225,
       "order" : 47,
       "visible" : true
     }, {
-      "exerciseId" : 332,
+      "exerciseId" : 330,
       "order" : 48,
       "visible" : true
     }, {
-      "exerciseId" : 333,
+      "exerciseId" : 331,
       "order" : 49,
       "visible" : true
     }, {
-      "exerciseId" : 365,
+      "exerciseId" : 333,
       "order" : 50,
       "visible" : true
     }, {
-      "exerciseId" : 366,
+      "exerciseId" : 365,
       "order" : 51,
       "visible" : true
     }, {
-      "exerciseId" : 367,
+      "exerciseId" : 366,
       "order" : 52,
       "visible" : true
     }, {
-      "exerciseId" : 368,
+      "exerciseId" : 367,
       "order" : 53,
       "visible" : true
     }, {
-      "exerciseId" : 369,
+      "exerciseId" : 368,
       "order" : 54,
       "visible" : true
     }, {
-      "exerciseId" : 370,
+      "exerciseId" : 369,
       "order" : 55,
       "visible" : true
     }, {
-      "exerciseId" : 372,
+      "exerciseId" : 370,
       "order" : 56,
       "visible" : true
     }, {
-      "exerciseId" : 374,
+      "exerciseId" : 372,
       "order" : 57,
       "visible" : true
     }, {
-      "exerciseId" : 375,
+      "exerciseId" : 374,
       "order" : 58,
       "visible" : true
     }, {
-      "exerciseId" : 376,
+      "exerciseId" : 375,
       "order" : 59,
       "visible" : true
     }, {
-      "exerciseId" : 377,
+      "exerciseId" : 376,
       "order" : 60,
       "visible" : true
     }, {
-      "exerciseId" : 378,
+      "exerciseId" : 377,
       "order" : 61,
       "visible" : true
     }, {
-      "exerciseId" : 382,
+      "exerciseId" : 378,
       "order" : 62,
       "visible" : true
     }, {
-      "exerciseId" : 383,
+      "exerciseId" : 382,
       "order" : 63,
       "visible" : true
     }, {
-      "exerciseId" : 384,
+      "exerciseId" : 383,
       "order" : 64,
       "visible" : true
     }, {
-      "exerciseId" : 385,
+      "exerciseId" : 384,
       "order" : 65,
       "visible" : true
     }, {
-      "exerciseId" : 388,
+      "exerciseId" : 385,
       "order" : 66,
       "visible" : true
     }, {
-      "exerciseId" : 389,
+      "exerciseId" : 388,
       "order" : 67,
       "visible" : true
     }, {
-      "exerciseId" : 390,
+      "exerciseId" : 389,
       "order" : 68,
       "visible" : true
     }, {
-      "exerciseId" : 391,
+      "exerciseId" : 390,
       "order" : 69,
       "visible" : true
     }, {
-      "exerciseId" : 392,
+      "exerciseId" : 391,
       "order" : 70,
       "visible" : true
     }, {
-      "exerciseId" : 393,
+      "exerciseId" : 392,
       "order" : 71,
+      "visible" : true
+    }, {
+      "exerciseId" : 393,
+      "order" : 72,
+      "visible" : true
+    }, {
+      "exerciseId" : 396,
+      "order" : 73,
+      "visible" : true
+    }, {
+      "exerciseId" : 397,
+      "order" : 74,
+      "visible" : true
+    }, {
+      "exerciseId" : 398,
+      "order" : 75,
+      "visible" : true
+    }, {
+      "exerciseId" : 399,
+      "order" : 76,
       "visible" : true
     } ]
   },

@@ -73,9 +73,10 @@ public class ExerciseService {
         
         switch (exercise.getType()) {
             case ExerciseSetType.FREE_WEIGHT:
-                personalBest = statsService.getPersonalBest(id, exercise.getBasePB());
+                int basePB = Objects.requireNonNullElse(exercise.getBasePB(), 1);
+                personalBest = statsService.getPersonalBest(id, basePB);
                 oneRepMaxEst = statsService.getBest1RMest(id);
-                seasonBest = statsService.getSeasonBestWeight(id, exercise.getBasePB());
+                seasonBest = statsService.getSeasonBestWeight(id, basePB);
                 seasonOneRepMax = statsService.getSeasonBest1RMest(id);
                 break;
             case ExerciseSetType.ISOMETRIC:

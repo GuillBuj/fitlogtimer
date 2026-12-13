@@ -10,6 +10,7 @@ public record ExerciseCreateDTO(
     String family,
     String type,
     String color,
-    String details) {
+    String details,
+    Integer basePB) {
 
 }

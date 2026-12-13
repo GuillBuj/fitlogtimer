@@ -865,20 +865,26 @@ public class StatsService {
             List<Double> ratios = entry.getValue();
             List<Double> weightedRatios = new ArrayList<>(ratios);
 
-            if (ratios.size() < 4) {
-                boolean hasRatioAboveSub = ratios.stream()
-                        .anyMatch(r -> r >= PCT_SUB);
+            boolean hasRatioAboveSub = ratios.stream()
+                    .anyMatch(r -> r >= PCT_SUB);
 
-                if (hasRatioAboveSub) {
-                    for (int i = 0; i < weightedRatios.size(); i++) {
-                        if (weightedRatios.get(i) < PCT_SUB) {
-                            weightedRatios.set(i, PCT_SUB);
-                        }
-                    }
-                    while (weightedRatios.size() < 4) {
-                        weightedRatios.add(PCT_SUB);
+            if (hasRatioAboveSub) {
+                for (int i = 0; i < weightedRatios.size(); i++) {
+                    if (weightedRatios.get(i) < PCT_SUB) {
+                        weightedRatios.set(i, PCT_SUB);
                     }
                 }
+
+                while (weightedRatios.size() < 4) {
+                    weightedRatios.add(PCT_SUB);
+                }
+            } else {
+                weightedRatios = new ArrayList<>(
+                        List.of(ratios.stream()
+                                .mapToDouble(Double::doubleValue)
+                                .max()
+                                .orElse(0.0))
+                );
             }
 
             weightedRatios.sort(Comparator.reverseOrder());
@@ -1124,20 +1130,22 @@ public class StatsService {
 
             List<Double> weightedRatios = new ArrayList<>(ratios);
 
-            if (ratios.size() < 4) {
-                boolean hasRatioAboveSub = ratios.stream()
-                        .anyMatch(r -> r >= PCT_SUB);
+            boolean hasRatioAboveSub = ratios.stream()
+                    .anyMatch(r -> r >= PCT_SUB);
 
-                if (hasRatioAboveSub) {
-                    for (int i = 0; i < weightedRatios.size(); i++) {
-                        if (weightedRatios.get(i) < PCT_SUB) {
-                            weightedRatios.set(i, PCT_SUB);
-                        }
-                    }
-                    while (weightedRatios.size() < 4) {
-                        weightedRatios.add(PCT_SUB);
+            if (hasRatioAboveSub) {
+                for (int i = 0; i < weightedRatios.size(); i++) {
+                    if (weightedRatios.get(i) < PCT_SUB) {
+                        weightedRatios.set(i, PCT_SUB);
                     }
                 }
+                while (weightedRatios.size() < 4) {
+                    weightedRatios.add(PCT_SUB);
+                }
+            } else if (!weightedRatios.isEmpty()) {
+                weightedRatios = new ArrayList<>(
+                        List.of(Collections.max(weightedRatios))
+                );
             }
 
             weightedRatios.sort(Comparator.reverseOrder());
@@ -1404,21 +1412,23 @@ public class StatsService {
             List<Double> ratios = entry.getValue();
             List<Double> weightedRatios = new ArrayList<>(ratios);
 
-            if (ratios.size() < 4) {
-                boolean hasRatioAboveSub = ratios.stream()
-                        .anyMatch(r -> r >= PCT_SUB);
+            boolean hasRatioAboveSub = ratios.stream()
+                    .anyMatch(r -> r >= PCT_SUB);
 
-                if (hasRatioAboveSub) {
-                    for (int i = 0; i < weightedRatios.size(); i++) {
-                        if (weightedRatios.get(i) < PCT_SUB) {
-                            weightedRatios.set(i, PCT_SUB);
-                        }
-                    }
-
-                    while (weightedRatios.size() < 4) {
-                        weightedRatios.add(PCT_SUB);
+            if (hasRatioAboveSub) {
+                for (int i = 0; i < weightedRatios.size(); i++) {
+                    if (weightedRatios.get(i) < PCT_SUB) {
+                        weightedRatios.set(i, PCT_SUB);
                     }
                 }
+
+                while (weightedRatios.size() < 4) {
+                    weightedRatios.add(PCT_SUB);
+                }
+            } else if (!weightedRatios.isEmpty()) {
+                weightedRatios = new ArrayList<>(
+                        List.of(Collections.max(weightedRatios))
+                );
             }
 
             weightedRatios.sort(Comparator.reverseOrder());

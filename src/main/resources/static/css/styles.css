@@ -963,6 +963,7 @@ th.exercises-list-column{
     border: 1px solid #ccc;
     border-radius: 3px;
     font-size: 1em;
+    text-align: center
 }
 
 .action-buttons {

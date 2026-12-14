@@ -46,6 +46,21 @@ document.addEventListener('DOMContentLoaded', () => {
         isUpdatingProgrammatically = true;
 
         try {
+            // Cas initial : première modification (un seul champ modifié)
+            if (lastTwoModified.length === 1) {
+                if ((changedField === 'weight' || changedField === 'reps')
+                    && isWeightValid && isRepsValid) {
+
+                    const newOneRM = estimate1RM(weight, reps);
+                    estimatedOneRMInput.value = newOneRM.toFixed(1);
+                    highlightField(estimatedOneRMInput);
+                    generate1RMTable(weight, reps, newOneRM);
+                    generateSuggestedWeightsFrom1RM(newOneRM);
+                }
+                else if (changedField === 'estimatedOneRM' && isEstimatedOneRMValid) {
+                    generateSuggestedWeightsFrom1RM(estimatedOneRM);
+                }
+            }
             // Cas 1: Modification conjointe de reps et 1RM (dans n'importe quel ordre)
             if ((lastTwoModified.includes('reps') && lastTwoModified.includes('estimatedOneRM'))) {
                 if (isRepsValid && isEstimatedOneRMValid) {
@@ -125,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const nearestWeight = Math.round(weight * 2) / 2;
 
         const repOffsets = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
-        const weightOffsets = [-5,-4, -3, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 3, 4, 5];
+        const weightOffsets = [-5, -4, -3, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 3, 4, 5];
 
         // Fonction de coloration relative au 1RM cible avec dégradés et alternance des LIGNES
         const getCellStyle = (estimated1RM, rowIndex) => {
@@ -133,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Alternance pour les lignes sans couleur spéciale
                 return rowIndex % 2 === 0
                     ? "background: linear-gradient(to bottom, #e0e0d6 0%, #f6f6f6 100%);"
-                    : "background: linear-gradient(to bottom, #e6e0d6 0%, #fdfdfd 100%);";
+                    : "background: linear-gradient(to bottom, #e6e0d6 0%, #fdfdfd 100%)";
             }
 
             const ratio = estimated1RM / target1RM;
@@ -180,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const currentReps = nearestReps + repOffset;
             if (currentReps <= 0) return;
 
-            html += `<tr><th class="column-sticky fixed-columns">${currentReps}</th>`;
+            html += `<tr class="row-sticky" style="border-bottom: 1px solid #ccc;"><th class="column-sticky fixed-columns">${currentReps}</th>`;
 
             validWeightOffsets.forEach(weightOffset => {
                 const currentWeight = nearestWeight + weightOffset;
@@ -198,7 +213,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         html += `</tbody></table>`;
         container.innerHTML = html;
+
+        // Ajouter une bordure verticale pour le 1RM cible
+        if (target1RM) {
+            const targetCell = document.querySelector('.rm-table tbody tr:nth-child(2) td.target-cell');
+            if (targetCell) {
+                targetCell.style.borderRight = '3px solid green';
+            }
+        }
     }
+
 
     function generateSuggestedWeightsFrom1RM(oneRM) {
         const container = document.getElementById("suggestedWeightsContainer");

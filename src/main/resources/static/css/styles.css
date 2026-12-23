@@ -2097,4 +2097,50 @@ body.calendar-page { /* Ajoutez une classe au body */
     width: 30px;
     height: 30px;
     vertical-align: middle;
-   }
+}
+
+.rep-max-cell {
+    position: relative;
+    min-width: 90px;
+    height: 42px;
+    padding: 4px 8px !important;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.rep-max-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.rep-max-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.rep-max-link:hover {
+     transform: scale(1.01);
+     text-decoration: none;
+     color: inherit;
+ }
+
+.rep-max-weight {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.rep-max-estimated {
+    font-size: 14px;
+    font-style: italic;
+}

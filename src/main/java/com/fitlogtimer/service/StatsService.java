@@ -23,6 +23,7 @@ import com.fitlogtimer.model.Exercise;
 import com.fitlogtimer.model.sets.BodyweightSet;
 import com.fitlogtimer.model.sets.IsometricSet;
 import com.fitlogtimer.repository.ExerciseRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -209,48 +210,107 @@ public class StatsService {
 
     public List<CombinedMultiYearDTO> mergeMultiYearMaxsByReps(
             MaxsByRepsDTO personalBests,
-            Map<Integer, MaxsByRepsDTO> bestsByYear) {
+            Map<Integer, MaxsByRepsDTO> bestsByYear,
+            double pb) {
+
         Set<Integer> allReps = new TreeSet<>();
+
         allReps.addAll(personalBests.maxsByReps().keySet());
+
         for (MaxsByRepsDTO yearlyDTO : bestsByYear.values()) {
             allReps.addAll(yearlyDTO.maxsByReps().keySet());
         }
 
-        Map<Integer, CombinedMultiYearDTO> allRepsData = new HashMap<>();
+        MaxWeightWith1RMAndDateDTO historicalRecord =
+                personalBests.maxsByReps().get(1);
 
         List<CombinedMultiYearDTO> combined = new ArrayList<>();
+
         for (Integer reps : allReps) {
-            // Collecte des meilleurs perfs pour cette rep dans chaque année
-            Map<Integer, YearlyBestWithTrendDTO> bestsForRepByYear = new TreeMap<>();
+            Map<Integer, YearlyBestWithColorDTO> bestsForRepByYear =
+                    new TreeMap<>();
+
             for (Map.Entry<Integer, MaxsByRepsDTO> entry : bestsByYear.entrySet()) {
                 int year = entry.getKey();
-                MaxWeightWith1RMAndDateDTO dto = entry.getValue().maxsByReps().get(reps);
 
-                if (dto != null) {
+                MaxWeightWith1RMAndDateDTO performance =
+                        entry.getValue().maxsByReps().get(reps);
 
-                    Trend trend = calculateTrend(year, reps, bestsByYear);
-
-                    // Crée le YearlyBestWithTrendDTO pour chaque année avec la performance et la tendance
-                    YearlyBestWithTrendDTO yearlyBestWithTrendDTO = new YearlyBestWithTrendDTO(dto, trend);
-                    bestsForRepByYear.put(year, yearlyBestWithTrendDTO);
+                if (performance != null) {
+                    Double trendRatio = calculateYearlyTrendRatio(year, reps, bestsByYear);
+                    YearlyBestWithColorDTO yearlyBest = createYearlyBestWithColor(performance,trendRatio, pb);
+                    bestsForRepByYear.put(year, yearlyBest);
                 }
             }
 
-            MaxWeightWith1RMAndDateDTO personalBest = personalBests.maxsByReps().get(reps);
-            Trend personalBestTrend = calculateTrend(0, reps, bestsByYear); // Tendance calculée pour le PB
+            MaxWeightWith1RMAndDateDTO personalBest =
+                    personalBests.maxsByReps().get(reps);
 
-            YearlyBestWithTrendDTO personalBestWithTrendDTO = new YearlyBestWithTrendDTO(personalBest, personalBestTrend);
+            YearlyBestWithColorDTO personalBestWithColor = createYearlyBestWithColor(personalBest,null, pb);
 
-            bestsForRepByYear.put(0, personalBestWithTrendDTO); // On ajoute l'année 0 pour le PB
+            bestsForRepByYear.put(0, personalBestWithColor);
 
-            combined.add(new CombinedMultiYearDTO(
-                    reps,
-                    personalBest,
-                    bestsForRepByYear
-            ));
+            combined.add(new CombinedMultiYearDTO(reps, personalBest, bestsForRepByYear));
         }
 
         return combined;
+    }
+
+    private YearlyBestWithColorDTO createYearlyBestWithColor(
+            MaxWeightWith1RMAndDateDTO performance,
+            Double trendRatio,
+            double historicalPB) {
+
+        if (performance == null) {
+            return new YearlyBestWithColorDTO(null, null, null);
+        }
+
+        Double absoluteRatio = calculateAbsoluteRatio(
+                performance.RMest(),
+                historicalPB
+        );
+
+        String trendColor = trendRatio == null
+                ? null
+                : generateStyle(computeTrendColor(trendRatio), true);
+
+        String absoluteColor = generateStyle(
+                computeAbsoluteColor(absoluteRatio),
+                true
+        );
+
+        return new YearlyBestWithColorDTO(
+                performance,
+                absoluteRatio,
+                absoluteColor
+        );
+    }
+
+    private double calculateAbsoluteRatio(double estimated1RM, double historicalPB) {
+        if (historicalPB <= 0) return 0.0;
+
+        return Math.min(estimated1RM / historicalPB, 1.0);
+    }
+
+    private Double calculateYearlyTrendRatio(int year, int reps, Map<Integer, MaxsByRepsDTO> bestsByYear) {
+
+        MaxWeightWith1RMAndDateDTO current = bestsByYear.get(year).maxsByReps().get(reps);
+
+        if (current == null) return null;
+
+        MaxWeightWith1RMAndDateDTO previous = null;
+
+        for (int previousYear : bestsByYear.keySet().stream()
+                .filter(y -> y < year)
+                .sorted(Comparator.reverseOrder())
+                .toList()) {
+            previous = bestsByYear.get(previousYear).maxsByReps().get(reps);
+            if (previous != null) break;
+        }
+
+        if (previous == null || previous.RMest() <= 0) return null;
+
+        return current.RMest() / previous.RMest();
     }
 
     public MaxsByRepsDTO mapFilteredMaxWeightsByReps(int exerciseId) {
@@ -724,6 +784,14 @@ public class StatsService {
         }
 
         return result;
+    }
+
+    public double get1RMbase(int exerciseId){
+        Exercise exercise = exerciseRepository.getReferenceById(exerciseId);
+        int basePB = exercise.getBasePB();
+        double personalBest = getPersonalBest(exerciseId, basePB);
+
+        return calculateOneRepMax(basePB,personalBest);
     }
 
     //1RMest d'après un mix de 3 formules trouvées sur le net

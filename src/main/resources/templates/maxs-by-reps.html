@@ -101,25 +101,28 @@
         <td class="empty-separator"></td>
 
         <td th:text="${combinedMax.nbReps}" class="column-sticky"></td>
-        <td th:each="year : ${allYears}">
-            <div th:if="${combinedMax.getYearlyBest(year) != null}">
-                <a th:if="${combinedMax.getYearlyBest(year) != null}" th:href="@{/workouts/{id}(id=${combinedMax.getYearlyBest(year).workoutId})}" class="soft-link">
-                <div class="max-weight-container">
-                    <div class="values-container">
-                        <div class="bold-text"
-                             th:text="${combinedMax.getYearlyBest(year).maxWeight() % 1 == 0 ?
-                            #numbers.formatDecimal(combinedMax.getYearlyBest(year).maxWeight(), 1, 0) + ' kg' :
-                            #numbers.formatDecimal(combinedMax.getYearlyBest(year).maxWeight(), 1, 1) + ' kg'}">
-                        </div>
-                        <div class="small-text" th:text="${combinedMax.getYearlyBest(year).RMest() + ' kg'}"></div>
-                    </div>
-                    <div th:if="${combinedMax.getYearlyBest(year) != null and combinedMax.bestsByYear().get(year).trend() != null}"
-                         th:class="${'trend-indicator ' + combinedMax.bestsByYear().get(year).trend().getCssClass()}">
-                    </div>
+        <td th:each="year : ${allYears}"
+            th:with="data=${combinedMax.bestsByYear.get(year)}"
+            th:style="${data != null && data.maxWeightPlus != null ? data.absoluteColor : ''}"
+            class="rep-max-cell">
+            <th:block th:if="${data != null && data.maxWeightPlus != null}">
+                <div class="rep-max-content">
+                    <a th:href="@{/workouts/{id}(id=${data.maxWeightPlus.workoutId()})}"
+                       class="rep-max-link">
+                        <span class="rep-max-weight"
+                              th:text="${data.maxWeightPlus.maxWeight() % 1 == 0 ?
+                                #numbers.formatDecimal(data.maxWeightPlus.maxWeight(), 1, 0) + ' kg' :
+                                #numbers.formatDecimal(data.maxWeightPlus.maxWeight(), 1, 1) + ' kg'}">
+                        </span>
+                        <span class="rep-max-estimated"
+                              th:text="${#numbers.formatDecimal(data.maxWeightPlus.RMest(), 1, 2) + ' kg'}">
+                        </span>
+                        </a>
                 </div>
-                </a>
-            </div>
-            <div th:unless="${combinedMax.getYearlyBest(year) != null}">-</div>
+            </th:block>
+            <span th:unless="${data != null && data.maxWeightPlus != null}" class="rep-max-empty">
+                -
+            </span>
         </td>
     </tr>
 

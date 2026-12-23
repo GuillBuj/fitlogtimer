@@ -11,6 +11,8 @@ import com.fitlogtimer.dto.stats.YearlyBestRatioFor1RMWithTrendDTO;
 import com.fitlogtimer.dto.stats.YearlyBestRatioWithTrendDTO;
 import com.fitlogtimer.dto.stats.*;
 import com.fitlogtimer.enums.PeriodType;
+import com.fitlogtimer.model.Exercise;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -35,12 +37,16 @@ public class StatsController {
 
     @GetMapping("/maxsByReps/{exerciseId}")
     public String showMaxsByExercise(@PathVariable int exerciseId, Model model) {
-        String exerciseName = exerciseService.getById(exerciseId).get().getName();
-        String exerciseType = exerciseService.getById(exerciseId).get().getType();
+        Exercise exercise = exerciseService.getById(exerciseId)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Exercise not found: " + exerciseId));
+        String exerciseName = exercise.getName();
+        String exerciseType = exercise.getType();
 
+        double personalBest1RM = statsService.get1RMbase(exerciseId);
         MaxsByRepsDTO personalBests = statsService.mapFilteredMaxWeightsByReps(exerciseId);
         Map<Integer, MaxsByRepsDTO> bestsByYear = statsService.mapFilteredMaxWeightsByRepsForAllYears(exerciseId);
-        List<CombinedMultiYearDTO> combinedMaxs = statsService.mergeMultiYearMaxsByReps(personalBests, bestsByYear);
+        List<CombinedMultiYearDTO> combinedMaxs = statsService.mergeMultiYearMaxsByReps(personalBests, bestsByYear, personalBest1RM);
 
         ExerciseSetWithBodyWeightAndDateDTO maxRatioSet = statsService.getTopMaxRatioSet(exerciseId);
         Map<Integer, YearlyBestRatioWithTrendDTO> yearlyMaxRatioSets = statsService.getTopMaxRatioSetByYears(exerciseId);

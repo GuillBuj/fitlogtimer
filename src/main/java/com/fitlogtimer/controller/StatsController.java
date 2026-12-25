@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 import com.fitlogtimer.constants.ExerciseSetType;
 import com.fitlogtimer.dto.ExerciseSetWithBodyWeightAndDateDTO;
 import com.fitlogtimer.dto.ExerciseSetWithBodyWeightAndDateFor1RMDTO;
-import com.fitlogtimer.dto.stats.YearlyBestRatioFor1RMWithTrendDTO;
+import com.fitlogtimer.dto.stats.YearlyBestRatioFor1RMWithColorDTO;
 import com.fitlogtimer.dto.stats.YearlyBestRatioWithColorDTO;
 import com.fitlogtimer.dto.stats.*;
 import com.fitlogtimer.enums.PeriodType;
@@ -51,7 +51,7 @@ public class StatsController {
         ExerciseSetWithBodyWeightAndDateDTO maxRatioSet = statsService.getTopMaxRatioSet(exerciseId);
         Map<Integer, YearlyBestRatioWithColorDTO> yearlyMaxRatioSets = statsService.getTopMaxRatioSetByYears(exerciseId);
         ExerciseSetWithBodyWeightAndDateFor1RMDTO maxRatio1RMSet = statsService.getTop1RMRatioSet(exerciseId);
-        Map<Integer, YearlyBestRatioFor1RMWithTrendDTO> yearlyMaxRatio1RMSets = statsService.getTop1RMRatioSetByYears(exerciseId);
+        Map<Integer, YearlyBestRatioFor1RMWithColorDTO> yearlyMaxRatio1RMSets = statsService.getTop1RMRatioSetByYears(exerciseId);
 
         List<Integer> allYears = bestsByYear.keySet().stream().sorted(Comparator.reverseOrder()).toList();
 

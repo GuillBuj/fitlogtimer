@@ -1,10 +1,10 @@
 package com.fitlogtimer.dto.stats;
 
 import com.fitlogtimer.dto.ExerciseSetWithBodyWeightAndDateFor1RMDTO;
-import com.fitlogtimer.enums.Trend;
 
-public record YearlyBestRatioFor1RMWithTrendDTO(
+public record YearlyBestRatioFor1RMWithColorDTO(
         ExerciseSetWithBodyWeightAndDateFor1RMDTO bestRatio,
-        Trend trend
+        Double absoluteRatio,
+        String absoluteColor
 ) {
 }

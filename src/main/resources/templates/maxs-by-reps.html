@@ -244,20 +244,18 @@
         <td class="empty-separator"></td>
 
         <td class="column-sticky">Est</td>
-        <td th:each="year : ${allYears}">
+        <td th:each="year : ${allYears}"
+            th:with="data=${yearlyMaxRatio1RMSets.get(year)}"
+            th:style="${data != null && data.bestRatio != null ? data.absoluteColor : ''}">
             <div th:with="yearlyData=${yearlyMaxRatio1RMSets != null ? yearlyMaxRatio1RMSets.get(year) : null}">
                 <div th:if="${yearlyData != null}" class="ratio-value">
                     <a th:if="${yearlyData.bestRatio() != null}" th:href="@{/workouts/{id}(id=${yearlyData.bestRatio().idWorkout})}" class="soft-link">
                     <div class="max-weight-container">
                         <div class="values-container">
-                            <div class="bold-text">[[${#numbers.formatDecimal(yearlyData.bestRatio().ratio(), 1, 3)}]]</div>
-                            <div class="small-text">[[${yearlyData.bestRatio().repNumber()}]]x[[${#numbers.formatDecimal(yearlyData.bestRatio().weight(), 1, 2)}]]kg</div>
-                            <div class="small-text">([[${#numbers.formatDecimal(yearlyData.bestRatio().est1RM(), 1, 2)}]]kg)</div>
-                            <div class="small-text">@ [[${#numbers.formatDecimal(yearlyData.bestRatio().bodyWeight(), 1, 1)}]]kg</div>
-                        </div>
-                        <!-- Pastille trend -->
-                        <div th:if="${yearlyData.trend() != null}"
-                             th:classappend="${'trend-indicator ' + yearlyData.trend().getCssClass()}">
+                            <div class="rep-max-weight">[[${#numbers.formatDecimal(yearlyData.bestRatio().ratio(), 1, 3)}]]</div>
+                            <div class="rep-max-estimated">[[${yearlyData.bestRatio().repNumber()}]]x[[${#numbers.formatDecimal(yearlyData.bestRatio().weight(), 1, 2)}]]kg</div>
+                            <div class="rep-max-estimated">([[${#numbers.formatDecimal(yearlyData.bestRatio().est1RM(), 1, 2)}]]kg)</div>
+                            <div class="rep-max-estimated">@ [[${#numbers.formatDecimal(yearlyData.bestRatio().bodyWeight(), 1, 1)}]]kg</div>
                         </div>
                     </div>
                     </a>
@@ -347,10 +345,6 @@
                             <span th:if="${exercise_type == 'BODYWEIGHT'}" th:text="${yearlyBest.maxValue()}"></span>
                         </div>
                         <div class="small-text" th:text="${#temporals.format(yearlyBest.date(), 'dd/MM/yyyy')}"></div>
-                    </div>
-                    <!-- Pastille trend -->
-                    <div th:if="${simpleMaxs.bestsByYear().get(year) != null and simpleMaxs.bestsByYear().get(year).trend() != null}"
-                         th:class="${'trend-indicator ' + simpleMaxs.bestsByYear().get(year).trend().getCssClass()}">
                     </div>
                 </div>
                 <div th:unless="${yearlyBest != null}">-</div>

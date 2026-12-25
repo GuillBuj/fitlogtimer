@@ -15,7 +15,7 @@ import com.fitlogtimer.dto.ExerciseSetWithBodyWeightAndDateDTO;
 import com.fitlogtimer.dto.ExerciseSetWithBodyWeightAndDateFor1RMDTO;
 import com.fitlogtimer.dto.preference.ExercisePreferenceDTO;
 import com.fitlogtimer.dto.stats.YearlyBestRatioFor1RMWithTrendDTO;
-import com.fitlogtimer.dto.stats.YearlyBestRatioWithTrendDTO;
+import com.fitlogtimer.dto.stats.YearlyBestRatioWithColorDTO;
 import com.fitlogtimer.dto.stats.*;
 import com.fitlogtimer.enums.PeriodType;
 import com.fitlogtimer.enums.Trend;
@@ -23,7 +23,6 @@ import com.fitlogtimer.model.Exercise;
 import com.fitlogtimer.model.sets.BodyweightSet;
 import com.fitlogtimer.model.sets.IsometricSet;
 import com.fitlogtimer.repository.ExerciseRepository;
-import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -286,10 +285,10 @@ public class StatsService {
         );
     }
 
-    private double calculateAbsoluteRatio(double estimated1RM, double historicalPB) {
-        if (historicalPB <= 0) return 0.0;
+    private double calculateAbsoluteRatio(double value, double reference) {
+        if (reference <= 0) return 0.0;
 
-        return Math.min(estimated1RM / historicalPB, 1.0);
+        return Math.min(value / reference, 1.0);
     }
 
     private Double calculateYearlyTrendRatio(int year, int reps, Map<Integer, MaxsByRepsDTO> bestsByYear) {
@@ -592,12 +591,13 @@ public class StatsService {
         return exerciseSetRepository.findTopMaxRatioSet(exerciseId).orElse(null);
     }
 
-    public Map<Integer, YearlyBestRatioWithTrendDTO> getTopMaxRatioSetByYears(int exerciseId) {
+    public Map<Integer, YearlyBestRatioWithColorDTO> getTopMaxRatioSetByYears(int exerciseId) {
         List<ExerciseSetWithBodyWeightAndDateDTO> allSets =
                 exerciseSetRepository.findYearlyMaxRatioSets(exerciseId);
 
-        // Calcul du ratio et regroupement par année
-        Map<Integer, ExerciseSetWithBodyWeightAndDateDTO> bestByYear = allSets.stream()
+        // Calcul du ratio pour chaque performance
+        List<ExerciseSetWithBodyWeightAndDateDTO> setsWithRatio = allSets.stream()
+                .filter(dto -> dto.bodyWeight() > 0)
                 .map(dto -> new ExerciseSetWithBodyWeightAndDateDTO(
                         dto.id(),
                         dto.exercise(),
@@ -608,33 +608,40 @@ public class StatsService {
                         dto.workoutDate(),
                         dto.weight() / dto.bodyWeight()
                 ))
+                .toList();
+
+        // Meilleur ratio historique, toutes années confondues
+        double reference = setsWithRatio.stream()
+                .mapToDouble(ExerciseSetWithBodyWeightAndDateDTO::ratio)
+                .max()
+                .orElse(0.0);
+
+        Map<Integer, ExerciseSetWithBodyWeightAndDateDTO> bestByYear = setsWithRatio.stream()
                 .collect(Collectors.toMap(
                         dto -> dto.workoutDate().getYear(),
                         Function.identity(),
-                        (existing, replacement) -> replacement.ratio() > existing.ratio() ? replacement : existing
+                        (existing, replacement) ->
+                                replacement.ratio() > existing.ratio() ? replacement : existing
                 ));
 
         List<Map.Entry<Integer, ExerciseSetWithBodyWeightAndDateDTO>> sortedEntries =
                 new ArrayList<>(bestByYear.entrySet());
-
         sortedEntries.sort(Map.Entry.comparingByKey());
 
-        Map<Integer, YearlyBestRatioWithTrendDTO> result = new LinkedHashMap<>();
+        Map<Integer, YearlyBestRatioWithColorDTO> result = new LinkedHashMap<>();
 
-        for (int i = 0; i < sortedEntries.size(); i++) {
-            Map.Entry<Integer, ExerciseSetWithBodyWeightAndDateDTO> entry = sortedEntries.get(i);
+        for (Map.Entry<Integer, ExerciseSetWithBodyWeightAndDateDTO> entry : sortedEntries) {
             int year = entry.getKey();
             ExerciseSetWithBodyWeightAndDateDTO current = entry.getValue();
 
-            Trend trend;
-            if (i == 0) {
-                trend = Trend.NEUTRAL; // Première année
-            } else {
-                ExerciseSetWithBodyWeightAndDateDTO previous = sortedEntries.get(i - 1).getValue();
-                trend = calculateTrend(current.ratio(), previous.ratio());
-            }
+            double absoluteRatio = calculateAbsoluteRatio(current.ratio(), reference);
+            String absoluteColor = generateStyle(computeAbsoluteColor(absoluteRatio),true);
 
-            result.put(year, new YearlyBestRatioWithTrendDTO(current, trend));
+            result.put(year, new YearlyBestRatioWithColorDTO(
+                    current,
+                    absoluteRatio,
+                    absoluteColor
+            ));
         }
 
         return result;

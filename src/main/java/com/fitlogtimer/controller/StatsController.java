@@ -8,7 +8,7 @@ import com.fitlogtimer.constants.ExerciseSetType;
 import com.fitlogtimer.dto.ExerciseSetWithBodyWeightAndDateDTO;
 import com.fitlogtimer.dto.ExerciseSetWithBodyWeightAndDateFor1RMDTO;
 import com.fitlogtimer.dto.stats.YearlyBestRatioFor1RMWithTrendDTO;
-import com.fitlogtimer.dto.stats.YearlyBestRatioWithTrendDTO;
+import com.fitlogtimer.dto.stats.YearlyBestRatioWithColorDTO;
 import com.fitlogtimer.dto.stats.*;
 import com.fitlogtimer.enums.PeriodType;
 import com.fitlogtimer.model.Exercise;
@@ -49,13 +49,14 @@ public class StatsController {
         List<CombinedMultiYearDTO> combinedMaxs = statsService.mergeMultiYearMaxsByReps(personalBests, bestsByYear, personalBest1RM);
 
         ExerciseSetWithBodyWeightAndDateDTO maxRatioSet = statsService.getTopMaxRatioSet(exerciseId);
-        Map<Integer, YearlyBestRatioWithTrendDTO> yearlyMaxRatioSets = statsService.getTopMaxRatioSetByYears(exerciseId);
+        Map<Integer, YearlyBestRatioWithColorDTO> yearlyMaxRatioSets = statsService.getTopMaxRatioSetByYears(exerciseId);
         ExerciseSetWithBodyWeightAndDateFor1RMDTO maxRatio1RMSet = statsService.getTop1RMRatioSet(exerciseId);
         Map<Integer, YearlyBestRatioFor1RMWithTrendDTO> yearlyMaxRatio1RMSets = statsService.getTop1RMRatioSetByYears(exerciseId);
 
         List<Integer> allYears = bestsByYear.keySet().stream().sorted(Comparator.reverseOrder()).toList();
 
         log.info("*** combinedMaxs: {}", combinedMaxs);
+        log.info("*** yearlyMaxRatioSets: {}", yearlyMaxRatioSets);
         log.info("*** yearlyMaxRatio1RMSets: {}", yearlyMaxRatio1RMSets);
 
         if (!Objects.equals(exerciseType, ExerciseSetType.FREE_WEIGHT)) {
